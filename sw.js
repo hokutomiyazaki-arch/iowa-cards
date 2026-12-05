@@ -1,4 +1,4 @@
-const CACHE_NAME = 'iowa-cards-v1.0.0';
+const CACHE_NAME = 'iowa-cards-v1.0.1';
 const ASSETS = ['./', './index.html', './schedule.js', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', event => { event.waitUntil(caches.keys().then(names => Promise.all(names.filter(name => name.startsWith('iowa-cards-') && name !== CACHE_NAME).map(name => caches.delete(name)))).then(() => self.clients.claim())); });
